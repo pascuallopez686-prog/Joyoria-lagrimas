@@ -34,7 +34,7 @@ function buildWhatsAppUrl(phone, message) {
     return 'https://wa.me/' + cleanPhone + (textParam ? '?text=' + textParam : '');
   }
 
-  return 'https://web.whatsapp.com/send?phone=' + cleanPhone + (textParam ? '&text=' + textParam : '');
+  return 'whatsapp://send?phone=' + cleanPhone + (textParam ? '&text=' + textParam : '');
 }
 
 function openBusinessWhatsApp(message) {
