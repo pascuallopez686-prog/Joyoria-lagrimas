@@ -1,0 +1,1818 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lágrimas de Plata</title>
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <style>
+    .icono {
+  width: 52px;
+  height: 52px;
+  display: inline-block;
+  vertical-align: middle;
+}
+    :root {
+      --color-primary: #1a1a1a;
+      --color-accent: #71717a;
+      /* Sleek Zinc/Slate accent */
+      --color-accent-hover: #52525b;
+      --color-bg-soft: #f8fafc;
+      /* Clean slate light gray background */
+      --color-border: #cbd5e1;
+      /* Silver silver border */
+      --color-silver: #94a3b8;
+      --color-gold: #f59e0b;
+      /* Gold touch icon/badges */
+      --font-serif: "Playfair Display", Georgia, serif;
+      --font-sans: "Helvetica Neue", Arial, sans-serif;
+      --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--color-bg-soft);
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    .brand-font {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    /* Premium Header - Sleek Minimal styling */
+    .navbar {
+      background-color: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 0.75rem 2rem;
+      box-shadow: none;
+    }
+
+    .navbar-brand {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--color-primary) !important;
+      background: none;
+      -webkit-background-clip: unset;
+      background-clip: unset;
+      -webkit-text-fill-color: unset;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-link {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--color-accent) !important;
+      transition: var(--transition);
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--color-primary) !important;
+    }
+
+    .nav-link::after {
+      display: none;
+      /* Removed the decorative underlines to match the sleek design */
+    }
+
+    /* Hero Banner - Immersive background with elegant clean typography */
+    .hero-section {
+      position: relative;
+      height: 50vh;
+      min-height: 380px;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.55));
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      color: #ffffff;
+      max-width: 700px;
+      padding: 2rem;
+    }
+
+    .hero-title {
+      font-size: 2.75rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      text-shadow: none;
+      animation: fadeInUp 0.6s ease;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      margin-bottom: 1.75rem;
+      color: #f1f5f9;
+      animation: fadeInUp 0.8s ease;
+    }
+
+    /* Filter Pills & Discount Styles - Directly derived from the Sleek Theme */
+    .filters-container {
+      margin-bottom: 2rem;
+    }
+
+    .btn-pill {
+      border: 1px solid transparent;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-pill:hover {
+      background-color: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .btn-pill.active {
+      background-color: var(--color-primary);
+      color: #ffffff;
+      border-color: var(--color-primary);
+    }
+
+    .btn-pill-discount {
+      background-color: #fee2e2;
+      color: #dc2626;
+      font-weight: 600;
+    }
+
+    .btn-pill-discount:hover,
+    .btn-pill-discount.active {
+      background-color: #dc2626;
+      color: #ffffff;
+      border-color: #dc2626;
+    }
+
+    /* Product Card & Images - Adapted to exact 'Sleek' design */
+    .product-card {
+      background: #ffffff;
+      border-radius: 8px;
+      box-shadow: none;
+      transition: var(--transition);
+      overflow: hidden;
+      border: 1px solid #f1f5f9;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.03);
+    }
+
+    .product-img-container {
+      cursor: pointer;
+      background-color: #f8fafc;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .product-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition);
+    }
+
+    .product-card:hover .product-img {
+      transform: scale(1.03);
+    }
+
+    .discount-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background-color: var(--color-primary);
+      color: #ffffff;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      z-index: 5;
+      box-shadow: none;
+    }
+
+    /* Cart Drawer (Offcanvas) & Dialog buttons */
+    .offcanvas {
+      background-color: #ffffff;
+      border-left: 1px solid #e2e8f0;
+    }
+
+    .cart-item {
+      background: #ffffff;
+      border-radius: 6px;
+      padding: 0.75rem;
+      margin-bottom: 0.5rem;
+      border: 1px solid #f1f5f9;
+      transition: var(--transition);
+    }
+
+    .cart-item-img {
+      width: 50px;
+      height: 50px;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+
+    /* Admin Panel Control Structure */
+    .admin-panel-card {
+      background: #ffffff;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      box-shadow: none;
+      padding: 1.5rem;
+    }
+
+    .admin-table-img {
+      width: 40px;
+      height: 40px;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+
+    /* Input Forms Sleek Luxury Styling */
+    .form-control,
+    .form-select {
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.875rem;
+      transition: var(--transition);
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgba(26, 26, 26, 0.1);
+    }
+
+    /* Search field */
+    .search-box {
+      max-width: 320px;
+      position: relative;
+    }
+
+    .search-box i {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #94a3b8;
+    }
+
+    /* Access portal btn button matching the theme's btn-login */
+    #adminPortalBtn {
+      border-radius: 6px;
+      border: 1px solid var(--color-border);
+      background: transparent;
+      color: var(--color-primary);
+      font-size: 0.875rem;
+      padding: 6px 14px;
+      transition: var(--transition);
+    }
+
+    #adminPortalBtn:hover {
+      background-color: #f1f5f9;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive improvements */
+    @media (max-width: 768px) {
+      .hero-title {
+        font-size: 2rem;
+      }
+
+      .hero-section {
+        height: 35vh;
+      }
+    }
+
+    /* --- ESTILOS DEL INTERRUPTOR NEUMÓRFICO DE UIVERSE --- */
+    .toggle {
+      display: inline-block;
+      position: relative;
+      height: 60px;
+      /* Tamaño ideal para que encaje bien en el Navbar */
+      width: 60px;
+    }
+
+    .toggle:before {
+      border-radius: 50%;
+      background: #fff;
+      position: absolute;
+      margin-left: -21.5px;
+      margin-top: -21.5px;
+      opacity: 0.2;
+      height: 43px;
+      width: 43px;
+      left: 50%;
+      top: 50%;
+      content: "";
+    }
+
+    .toggle .button {
+      transition: all 300ms cubic-bezier(0.23, 1, 0.32, 1);
+      box-shadow: 0 8px 15px -4px rgba(0, 0, 0, 0.3),
+        inset 0 -2px 3px -1px rgba(0, 0, 0, 0.2),
+        0 -6px 10px -1px rgba(255, 255, 255, 0.6),
+        inset 0 2px 3px -1px rgba(255, 255, 255, 0.2),
+        inset 0 0 4px 1px rgba(255, 255, 255, 0.8);
+      border-radius: 50%;
+      position: absolute;
+      background: #eaeaea;
+      margin-left: -21.5px;
+      margin-top: -21.5px;
+      display: block;
+      height: 43px;
+      width: 43px;
+      left: 50%;
+      top: 50%;
+    }
+
+    .toggle .label {
+      transition: color 300ms ease-out, transform 0.3s ease;
+      line-height: 62px;
+      text-align: center;
+      position: absolute;
+      font-weight: 700;
+      font-size: 20px;
+      display: block;
+      opacity: 0.9;
+      height: 100%;
+      width: 100%;
+      color: rgba(0, 0, 0, 0.8);
+      user-select: none;
+    }
+
+    .toggle input {
+      opacity: 0;
+      position: absolute;
+      cursor: pointer;
+      z-index: 5;
+      height: 100%;
+      width: 100%;
+      left: 0;
+      top: 0;
+    }
+
+    /* Efectos visuales cuando se mantiene presionado (Active) */
+    .toggle input:active~.button {
+      filter: blur(0.5px);
+      box-shadow: 0 6px 12px -4px rgba(0, 0, 0, 0.3),
+        inset 0 -4px 15px 1px rgba(255, 255, 255, 0.9),
+        inset 0 4px 12px 0 rgba(0, 0, 0, 0.3);
+    }
+
+    .toggle input:active~.label {
+      font-size: 18px;
+      color: rgba(0, 0, 0, 0.6);
+    }
+
+    /* --- CORRECCIÓN PREMIUM MODO OSCURO GLOBAL --- */
+    body {
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* Cuando está activo el modo oscuro */
+    body.dark-mode {
+      background-color: #0f172a !important;
+      color: #f8fafc !important;
+    }
+
+    /* 1. CORRECCIÓN DEL NAVBAR (Espacio en blanco superior) */
+    body.dark-mode nav,
+    body.dark-mode .navbar,
+    body.dark-mode header:not(.hero-section) {
+      background-color: #0f172a !important;
+      /* Volvemos el menú oscuro */
+      border-bottom: 1px solid #1e293b !important;
+    }
+
+    /* Forzar que las letras del menú se lean en blanco */
+    body.dark-mode .navbar-brand,
+    body.dark-mode .nav-link,
+    body.dark-mode nav a {
+      color: #f8fafc !important;
+    }
+
+    /* 2. CORRECCIÓN DE LAS TARJETAS (Hacer visibles los cuadros y textos) */
+    body.dark-mode .card,
+    body.dark-mode .modal-content,
+    body.dark-mode .admin-panel {
+      background-color: #1e293b !important;
+      /* Fondo de tarjeta gris azulado claro */
+      border-color: #334155 !important;
+    }
+
+    /* FORZAR TÍTULOS DE PRODUCTOS A BLANCO BRILLANTE */
+    body.dark-mode .card-title,
+    body.dark-mode .card h5,
+    body.dark-mode .card h3,
+    body.dark-mode .product-title {
+      color: #ffffff !important;
+    }
+
+    /* FORZAR PRECIOS Y TEXTOS DESCRIPTIVOS A COLOR CLARO */
+    body.dark-mode .card-text,
+    body.dark-mode .product-price,
+    body.dark-mode .text-muted,
+    body.dark-mode .card p,
+    body.dark-mode .card span {
+      color: #cbd5e1 !important;
+      /* Gris claro súper legible */
+    }
+
+    /* AJUSTE AL BOTÓN DE AÑADIR AL PEDIDO EN MODO OSCURO */
+    body.dark-mode .card .btn-dark,
+    body.dark-mode .card button {
+      background-color: #38bdf8 !important;
+      /* Color azul eléctrico para que resalte */
+      color: #0f172a !important;
+      /* Texto oscuro dentro del botón */
+      border: none !important;
+    }
+
+    /* 3. CORRECCIÓN DEFINITIVA DE BOTONES EN NAVBAR (TEXTO INVISIBLE) */
+    body.dark-mode .btn-outline-dark,
+    body.dark-mode .btn-light,
+    body.dark-mode .navbar .btn,
+    body.dark-mode #salirAdminBtn,
+    /* Por si acaso usamos IDs */
+    body.dark-mode #verPedidoBtn {
+      color: #ffffff !important;
+      /* ¡Fuerza las letras a blanco desde el inicio! */
+      border-color: #475569 !important;
+      /* Borde gris elegante visible */
+      background-color: rgba(255, 255, 255, 0.05) !important;
+      /* Fondo sutil para que no se pierda */
+    }
+
+    /* Forzar que cualquier texto o icono de flecha/carrito dentro de esos botones también sea blanco */
+    body.dark-mode .btn-outline-dark *,
+    body.dark-mode .btn-light *,
+    body.dark-mode .navbar .btn * {
+      color: #ffffff !important;
+    }
+
+    /* Efecto al pasar el mouse por encima (Hover) */
+    body.dark-mode .btn-outline-dark:hover,
+    body.dark-mode .btn-light:hover,
+    body.dark-mode .navbar .btn:hover {
+      background-color: #38bdf8 !important;
+      /* Fondo azul eléctrico */
+      color: #0f172a !important;
+      /* Letras oscuras para contraste */
+      border-color: #38bdf8 !important;
+    }
+
+    body.dark-mode .btn-outline-dark:hover *,
+    body.dark-mode .btn-light:hover * {
+      color: #0f172a !important;
+    }
+
+    /* ============================================================
+       CHATBOT FLOTANTE — ESTILOS
+    ============================================================ */
+    #chatbotFab {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    /* Botón WhatsApp flotante */
+    #chatbotWaBtn {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #25d366;
+      color: #fff;
+      border: none;
+      font-size: 1.6rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 18px rgba(37, 211, 102, 0.45);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    #chatbotWaBtn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 6px 24px rgba(37, 211, 102, 0.55);
+    }
+
+    /* Burbuja de tooltip */
+    #chatbotTooltip {
+      background: #1a1a1a;
+      color: #fff;
+      font-size: 0.8rem;
+      padding: 6px 12px;
+      border-radius: 20px;
+      white-space: nowrap;
+      animation: fadeInUp 0.4s ease;
+      pointer-events: none;
+    }
+
+    /* Ventana del chat */
+    #chatbotWindow {
+      position: fixed;
+      bottom: 100px;
+      right: 28px;
+      width: 340px;
+      max-width: calc(100vw - 40px);
+      height: 500px;
+      max-height: 70vh;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.18);
+      z-index: 9998;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: fadeInUp 0.3s ease;
+      border: 1px solid #e2e8f0;
+    }
+
+    #chatbotWindow.d-none {
+      display: none !important;
+    }
+
+    .chat-header {
+      background: #1a1a1a;
+      color: #fff;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .chat-header .chat-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #25d366;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .chat-header .chat-info .chat-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .chat-header .chat-info .chat-status {
+      font-size: 0.72rem;
+      color: #94a3b8;
+    }
+
+    .chat-header .chat-close {
+      margin-left: auto;
+      background: none;
+      border: none;
+      color: #94a3b8;
+      font-size: 1.1rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .chat-header .chat-close:hover {
+      color: #fff;
+    }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: #f8fafc;
+    }
+
+    .chat-bubble {
+      max-width: 82%;
+      padding: 9px 13px;
+      border-radius: 14px;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      word-break: break-word;
+    }
+
+    .chat-bubble.bot {
+      background: #fff;
+      color: #0f172a;
+      border: 1px solid #e2e8f0;
+      border-bottom-left-radius: 4px;
+      align-self: flex-start;
+    }
+
+    .chat-bubble.user {
+      background: #1a1a1a;
+      color: #fff;
+      border-bottom-right-radius: 4px;
+      align-self: flex-end;
+    }
+
+    /* Chips de respuesta rápida */
+    .chat-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 4px 0 2px;
+    }
+
+    .chat-chip {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 5px 12px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: all 0.18s;
+      color: #0f172a;
+      font-weight: 500;
+    }
+
+    .chat-chip:hover {
+      background: #1a1a1a;
+      color: #fff;
+      border-color: #1a1a1a;
+    }
+
+    .chat-typing {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      padding: 10px 13px;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      border-bottom-left-radius: 4px;
+      align-self: flex-start;
+      width: fit-content;
+    }
+
+    .chat-typing span {
+      width: 7px;
+      height: 7px;
+      background: #94a3b8;
+      border-radius: 50%;
+      animation: typingBounce 1.2s infinite;
+    }
+
+    .chat-typing span:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .chat-typing span:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes typingBounce {
+
+      0%,
+      60%,
+      100% {
+        transform: translateY(0);
+      }
+
+      30% {
+        transform: translateY(-5px);
+      }
+    }
+
+    .chat-footer {
+      padding: 10px 12px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      gap: 8px;
+      background: #fff;
+      flex-shrink: 0;
+    }
+
+    .chat-footer input {
+      flex: 1;
+      border: 1px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 7px 14px;
+      font-size: 0.82rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .chat-footer input:focus {
+      border-color: #1a1a1a;
+    }
+
+    .chat-footer button {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #1a1a1a;
+      color: #fff;
+      border: none;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .chat-footer button:hover {
+      background: #25d366;
+    }
+
+    /* ============================================================
+       DARK MODE — CORRECCIONES GLOBALES COMPLETAS
+    ============================================================ */
+
+    /* Offcanvas (carrito) en modo oscuro */
+    body.dark-mode .offcanvas,
+    body.dark-mode .offcanvas-body {
+      background-color: #1e293b !important;
+      color: #f1f5f9 !important;
+      border-color: #334155 !important;
+    }
+    body.dark-mode .offcanvas-header {
+      background-color: #0f172a !important;
+      border-color: #334155 !important;
+    }
+    body.dark-mode .offcanvas-title,
+    body.dark-mode .offcanvas h5,
+    body.dark-mode .offcanvas h6 {
+      color: #f1f5f9 !important;
+    }
+    body.dark-mode .offcanvas .text-muted,
+    body.dark-mode .offcanvas .text-dark {
+      color: #94a3b8 !important;
+    }
+    body.dark-mode .offcanvas .h5,
+    body.dark-mode .offcanvas .h6,
+    body.dark-mode .offcanvas .fw-bold,
+    body.dark-mode .offcanvas .fw-semibold {
+      color: #f1f5f9 !important;
+    }
+    body.dark-mode .cart-item {
+      background: #0f172a !important;
+      border-color: #334155 !important;
+    }
+    body.dark-mode .cart-item .text-dark,
+    body.dark-mode .cart-item .fw-semibold {
+      color: #f1f5f9 !important;
+    }
+    body.dark-mode .cart-item .text-muted {
+      color: #94a3b8 !important;
+    }
+    body.dark-mode .btn-group .btn-light {
+      background-color: #334155 !important;
+      color: #f1f5f9 !important;
+      border-color: #475569 !important;
+    }
+
+    /* Formularios en modo oscuro */
+    body.dark-mode .form-control,
+    body.dark-mode .form-select,
+    body.dark-mode input[type="text"],
+    body.dark-mode input[type="number"],
+    body.dark-mode input[type="password"],
+    body.dark-mode input[type="file"],
+    body.dark-mode textarea,
+    body.dark-mode select {
+      background-color: #1e293b !important;
+      color: #f1f5f9 !important;
+      border-color: #475569 !important;
+    }
+    body.dark-mode .form-control::placeholder,
+    body.dark-mode input::placeholder,
+    body.dark-mode textarea::placeholder {
+      color: #64748b !important;
+    }
+    body.dark-mode .form-label,
+    body.dark-mode label {
+      color: #cbd5e1 !important;
+    }
+    body.dark-mode .form-text,
+    body.dark-mode .form-text * {
+      color: #94a3b8 !important;
+    }
+    body.dark-mode .input-group-text {
+      background-color: #334155 !important;
+      color: #f1f5f9 !important;
+      border-color: #475569 !important;
+    }
+
+    /* Admin panel en modo oscuro */
+    body.dark-mode .admin-panel-card,
+    body.dark-mode #adminPanelWrapper,
+    body.dark-mode #adminPane {
+      background-color: #1e293b !important;
+      border-color: #334155 !important;
+      color: #f1f5f9 !important;
+    }
+    body.dark-mode .admin-panel-card .text-dark,
+    body.dark-mode #adminPanelWrapper h2,
+    body.dark-mode #adminPanelWrapper h4,
+    body.dark-mode #adminPanelWrapper h5 {
+      color: #f1f5f9 !important;
+    }
+    body.dark-mode .admin-panel-card .bg-light,
+    body.dark-mode #addProductFormCard {
+      background-color: #0f172a !important;
+      border-color: #334155 !important;
+    }
+
+    /* Tablas en modo oscuro */
+    body.dark-mode .table {
+      color: #f1f5f9 !important;
+      border-color: #334155 !important;
+    }
+    body.dark-mode .table td,
+    body.dark-mode .table th {
+      color: #f1f5f9 !important;
+      border-color: #334155 !important;
+    }
+    body.dark-mode .table-hover tbody tr:hover {
+      background-color: #0f172a !important;
+      color: #f1f5f9 !important;
+    }
+    body.dark-mode .table .fw-semibold,
+    body.dark-mode .table .text-dark {
+      color: #f1f5f9 !important;
+    }
+    body.dark-mode .table .text-muted {
+      color: #94a3b8 !important;
+    }
+
+    /* Sección Nosotros / Inicio en modo oscuro */
+    body.dark-mode #seccion-inicio,
+    body.dark-mode #seccion-nosotros,
+    body.dark-mode [id^="seccion-"] {
+      color: #f1f5f9 !important;
+    }
+    body.dark-mode .text-dark {
+      color: #f1f5f9 !important;
+    }
+    body.dark-mode h2, body.dark-mode h3, body.dark-mode h4, body.dark-mode h5, body.dark-mode h6 {
+      color: #f1f5f9 !important;
+    }
+    body.dark-mode p {
+      color: #cbd5e1 !important;
+    }
+    body.dark-mode .text-muted {
+      color: #94a3b8 !important;
+    }
+    body.dark-mode .border-bottom {
+      border-color: #334155 !important;
+    }
+    body.dark-mode .border-top {
+      border-color: #334155 !important;
+    }
+
+    /* Cards de sección Nosotros */
+    body.dark-mode [style*="background:#f8fafc"],
+    body.dark-mode [style*="background: #f8fafc"] {
+      background: #1e293b !important;
+    }
+    body.dark-mode .fw-bold {
+      color: #f1f5f9 !important;
+    }
+
+    /* Modal en modo oscuro */
+    body.dark-mode .modal-content {
+      background-color: #1e293b !important;
+      border-color: #334155 !important;
+      color: #f1f5f9 !important;
+    }
+    body.dark-mode .modal-header {
+      background-color: #0f172a !important;
+      border-color: #334155 !important;
+    }
+    body.dark-mode .modal-title,
+    body.dark-mode .modal-body label,
+    body.dark-mode .modal-body .form-label {
+      color: #f1f5f9 !important;
+    }
+    body.dark-mode .btn-close {
+      filter: invert(1) brightness(2) !important;
+    }
+
+    /* Carrito — resumen inferior */
+    body.dark-mode #cartSummaryContainer {
+      border-color: #334155 !important;
+    }
+    body.dark-mode #cartSummaryContainer .text-muted {
+      color: #94a3b8 !important;
+    }
+    body.dark-mode #cartSummaryContainer .text-dark,
+    body.dark-mode #cartTotalSum,
+    body.dark-mode #cartSummaryContainer .h5,
+    body.dark-mode #cartSummaryContainer .h6 {
+      color: #f1f5f9 !important;
+    }
+
+    /* Tab de pedidos en modo oscuro */
+    body.dark-mode #adminTabs .btn-outline-dark {
+      color: #f1f5f9 !important;
+      border-color: #475569 !important;
+    }
+    body.dark-mode #adminTabs .btn-dark {
+      background-color: #38bdf8 !important;
+      color: #0f172a !important;
+      border-color: #38bdf8 !important;
+    }
+    body.dark-mode .order-card {
+      background: #1e293b !important;
+      border-color: #334155 !important;
+    }
+    body.dark-mode .order-card .fw-bold,
+    body.dark-mode .order-card .small {
+      color: #f1f5f9 !important;
+    }
+    body.dark-mode .order-card .text-muted {
+      color: #94a3b8 !important;
+    }
+    body.dark-mode #tab-pedidos .bg-light {
+      background-color: #0f172a !important;
+    }
+    body.dark-mode #ordersListContainer .text-muted {
+      color: #64748b !important;
+    }
+
+    /* Stats cards modo oscuro */
+    body.dark-mode #adminStatsRow [style*="background:#f0fdf4"] {
+      background: #064e3b !important;
+      border-color: #065f46 !important;
+    }
+    body.dark-mode #adminStatsRow [style*="background:#fef3c7"] {
+      background: #451a03 !important;
+      border-color: #78350f !important;
+    }
+    body.dark-mode #adminStatsRow [style*="background:#eff6ff"] {
+      background: #1e3a5f !important;
+      border-color: #1e40af !important;
+    }
+    body.dark-mode #adminStatsRow [style*="background:#fdf4ff"] {
+      background: #3b0764 !important;
+      border-color: #6b21a8 !important;
+    }
+    body.dark-mode #adminStatsRow .small.text-muted {
+      color: #94a3b8 !important;
+    }
+
+    /* ── ICONOS EN MODO OSCURO ────────────────────────────────── */
+
+    /* Bootstrap Icons (bi bi-*) en general */
+    body.dark-mode i.bi {
+      color: inherit !important;
+    }
+
+    /* Iconos dentro de botones del navbar */
+    body.dark-mode .navbar .btn i,
+    body.dark-mode .navbar .btn .bi {
+      color: #ffffff !important;
+    }
+
+    /* Navbar toggler (hamburguesa) */
+    body.dark-mode .navbar-toggler {
+      border-color: #475569 !important;
+    }
+    body.dark-mode .navbar-toggler-icon {
+      filter: invert(1) brightness(2) !important;
+    }
+
+    /* Badge del carrito */
+    body.dark-mode #cartCounter {
+      background-color: #38bdf8 !important;
+      color: #0f172a !important;
+      border-color: #0f172a !important;
+    }
+
+    /* SVG icons en sección Nosotros (icono clase .icono) */
+    body.dark-mode .icono {
+      color: #cbd5e1 !important;
+      stroke: currentColor;
+    }
+    /* Los SVGs de pasión/exclusivas tienen color hardcoded — forzar visibilidad */
+    body.dark-mode .icono-pasion path,
+    body.dark-mode .icono-pasion line,
+    body.dark-mode .icono-pasion polygon,
+    body.dark-mode .icono-pasion circle {
+      stroke: #f87171 !important;
+    }
+    body.dark-mode .icono-exclusivas path,
+    body.dark-mode .icono-exclusivas line,
+    body.dark-mode .icono-exclusivas polygon {
+      stroke: #a78bfa !important;
+    }
+
+    /* Iconos de la sección "¿Por qué elegirnos?" */
+    body.dark-mode [style*="background:#f8fafc"] i,
+    body.dark-mode [style*="background:#f8fafc"] .bi {
+      color: #94a3b8 !important;
+    }
+
+    /* Botón "Salir admin" - ícono visible */
+    body.dark-mode #adminLogoutBtn {
+      color: #fca5a5 !important;
+      border-color: #fca5a5 !important;
+    }
+    body.dark-mode #adminLogoutBtn i {
+      color: #fca5a5 !important;
+    }
+
+    /* Botón admin portal en navbar */
+    body.dark-mode #adminPortalBtn {
+      color: #f1f5f9 !important;
+      border-color: #475569 !important;
+    }
+    body.dark-mode #adminPortalBtn i {
+      color: #f1f5f9 !important;
+    }
+
+    /* Icono del carrito y texto "Mi Pedido" */
+    body.dark-mode #cartToggleBtn {
+      color: #f1f5f9 !important;
+      border-color: #475569 !important;
+    }
+    body.dark-mode #cartToggleBtn i,
+    body.dark-mode #cartToggleBtn span {
+      color: #f1f5f9 !important;
+    }
+
+    /* Iconos en el offcanvas del carrito */
+    body.dark-mode .offcanvas i.bi {
+      color: #94a3b8 !important;
+    }
+    body.dark-mode .offcanvas .btn-link.text-danger i {
+      color: #f87171 !important;
+    }
+    body.dark-mode .offcanvas .btn-outline-danger {
+      color: #f87171 !important;
+      border-color: #f87171 !important;
+    }
+
+    /* Iconos en el panel admin */
+    body.dark-mode #adminPanelWrapper i.bi {
+      color: #94a3b8 !important;
+    }
+    body.dark-mode #adminPanelWrapper h2 i,
+    body.dark-mode #adminPanelWrapper h4 i,
+    body.dark-mode #adminPanelWrapper .h5 i {
+      color: #38bdf8 !important;
+    }
+
+    /* Botones de acción en tabla admin */
+    body.dark-mode .btn-outline-primary {
+      color: #60a5fa !important;
+      border-color: #60a5fa !important;
+    }
+    body.dark-mode .btn-outline-primary i {
+      color: #60a5fa !important;
+    }
+    body.dark-mode .btn-outline-danger {
+      color: #f87171 !important;
+      border-color: #f87171 !important;
+    }
+    body.dark-mode .btn-outline-danger i {
+      color: #f87171 !important;
+    }
+    body.dark-mode .btn-outline-secondary {
+      color: #94a3b8 !important;
+      border-color: #475569 !important;
+    }
+
+    /* Ícono de búsqueda en admin */
+    body.dark-mode #listProductsCol .bi-search {
+      color: #64748b !important;
+    }
+
+    /* Iconos del footer (redes sociales ya son blancos, ok) */
+
+    /* Icono vaciar carrito */
+    body.dark-mode #clearCartBtn {
+      color: #94a3b8 !important;
+      border-color: #475569 !important;
+    }
+    body.dark-mode #clearCartBtn i {
+      color: #94a3b8 !important;
+    }
+
+    /* Icono del chatbot */
+    body.dark-mode .chat-footer input {
+      color: #f1f5f9 !important;
+    }
+
+    /* Icono carrito vacío */
+    body.dark-mode #cartEmptyMsg i {
+      color: #475569 !important;
+    }
+
+    /* Toggle label */
+    body.dark-mode .toggle .label {
+      color: rgba(255, 255, 255, 0.9) !important;
+    }
+
+    /* Producto card en modo oscuro — badge categoría */
+    body.dark-mode .product-card {
+      background-color: #1e293b !important;
+      border-color: #334155 !important;
+    }
+    body.dark-mode .product-card .product-category {
+      color: #94a3b8 !important;
+    }
+
+    /* Filtros / pills en modo oscuro */
+    body.dark-mode .btn-pill:not(.active) {
+      background-color: #1e293b !important;
+      color: #f1f5f9 !important;
+      border-color: #475569 !important;
+    }
+    body.dark-mode .search-box input {
+      background-color: #1e293b !important;
+      color: #f1f5f9 !important;
+      border-color: #475569 !important;
+    }
+    body.dark-mode .search-box i {
+      color: #64748b !important;
+    }
+
+    /* Panel admin header texto */
+    body.dark-mode #adminPanelHeader .badge {
+      background-color: #334155 !important;
+      color: #f1f5f9 !important;
+    }
+    body.dark-mode .badge.bg-secondary {
+      background-color: #475569 !important;
+    }
+
+    /* Dark mode chatbot */
+    body.dark-mode #chatbotWindow {
+      background: #1e293b;
+      border-color: #334155;
+    }
+
+    body.dark-mode .chat-messages {
+      background: #0f172a;
+    }
+
+    body.dark-mode .chat-bubble.bot {
+      background: #1e293b;
+      color: #f1f5f9;
+      border-color: #334155;
+    }
+
+    body.dark-mode .chat-chip {
+      background: #1e293b;
+      border-color: #334155;
+      color: #f1f5f9;
+    }
+
+    body.dark-mode .chat-chip:hover {
+      background: #25d366;
+      color: #0f172a;
+      border-color: #25d366;
+    }
+
+    body.dark-mode .chat-footer {
+      background: #1e293b;
+      border-color: #334155;
+    }
+
+    body.dark-mode .chat-footer input {
+      background: #0f172a;
+      border-color: #334155;
+      color: #f1f5f9;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV BAR -->
+  <nav class="navbar navbar-expand-lg sticky-top" id="appNavbar">
+    <div class="container-fluid max-width-7xl">
+      <a class="navbar-brand" href="#p-catalog" id="brandLogo">
+        Lágrimas de Plata
+      </a>
+
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navContent"
+        aria-controls="navContent" aria-expanded="false" aria-label="Toggle navigation" id="navbarTogglerBtn">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4 gap-2">
+          <li class="nav-item">
+            <a class="nav-link active" href="javascript:void(0)" data-vista="inicio"
+              onclick="router.navegarA('inicio')">Inicio</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="javascript:void(0)" data-vista="coleccion"
+              onclick="router.navegarA('coleccion')">Colección</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="javascript:void(0)" data-vista="nosotros"
+              onclick="router.navegarA('nosotros')">Nosotros</a>
+          </li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-3 mt-3 mt-lg-0">
+          <!-- Admin Portal Action Button -->
+          <button class="btn btn-sm btn-outline-secondary rounded-pill d-flex align-items-center gap-2"
+            id="adminPortalBtn">
+            <i class="bi bi-shield-lock"></i> <span id="adminBtnLabel">Acceso Admin</span>
+          </button>
+
+          <button class="btn btn-outline-dark rounded-pill d-flex align-items-center gap-2 position-relative px-3"
+            data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas" id="cartToggleBtn">
+            <i class="bi bi-bag"></i>
+            <span class="d-none d-sm-inline">Mi Pedido</span>
+            <span
+              class="position-absolute top-100 start-100 translate-middle badge rounded-pill bg-dark border border-white"
+              id="cartCounter">0</span>
+          </button>
+          <div class="container-toggle-theme" style="display: inline-block; vertical-align: middle; margin: 0 10px;">
+            <div class="toggle">
+              <input type="checkbox" id="themeToggleCheckbox">
+              <span class="button"></span>
+              <span class="label" id="themeLabel">☼</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <header class="hero-section" id="heroBanner" style="
+    position: relative;
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background-color: #0f172a;
+  ">
+    <video autoplay loop muted playsinline style="
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      min-width: 100%;
+      min-height: 100%;
+      width: auto;
+      height: auto;
+      z-index: 1;
+      transform: translate(-50%, -50%);
+      object-fit: cover;
+    ">
+      <source src="/img/gif.mp4" type="video/mp4">
+      <source src="/img/gif.mp4" type="video/mp4">
+    </video>
+
+    <div class="hero-overlay" style="
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.9));
+      z-index: 2;
+    "></div>
+
+    <div class="hero-content text-center" style="position: relative; z-index: 3;">
+      <h1 class="hero-title" id="mainHeroTitle">Joyería Lágrimas de Plata</h1>
+      <p class="hero-subtitle" id="mainHeroText">Piezas únicas que realzan tu belleza.</p>
+      <a href="#p-catalog" class="btn btn-dark btn-lg rounded-pill px-4" id="heroCtaBtn">Explorar Colección</a>
+    </div>
+  </header>
+
+  <!-- ADMIN CONTROLS CONTAINER (CRUD REAL) -->
+  <section id="adminPane" class="collapse mb-5 container my-5">
+    <div class="admin-panel-card" id="adminPanelWrapper">
+      <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-4 flex-wrap gap-2"
+        id="adminPanelHeader">
+        <div>
+          <span class="badge bg-dark mb-1">Panel de Control</span>
+          <h2 class="h3 mb-0 text-dark"><i class="bi bi-gear-fill me-2"></i>Administración de Productos</h2>
+        </div>
+        <button class="btn btn-outline-danger btn-sm rounded-pill" id="adminLogoutBtn">
+          <i class="bi bi-box-arrow-right me-1"></i>Cerrar Sesión Admin
+        </button>
+      </div>
+
+      <!-- ESTADÍSTICAS RÁPIDAS -->
+      <div class="row g-3 mb-4" id="adminStatsRow">
+        <div class="col-6 col-md-3">
+          <div class="p-3 rounded-3 text-center" style="background:#f0fdf4; border:1px solid #bbf7d0;">
+            <div class="fw-bold fs-4 text-success" id="statTotalProducts">0</div>
+            <div class="small text-muted">Total Joyas</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="p-3 rounded-3 text-center" style="background:#fef3c7; border:1px solid #fde68a;">
+            <div class="fw-bold fs-4" style="color:#d97706;" id="statOnSale">0</div>
+            <div class="small text-muted">En Oferta</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="p-3 rounded-3 text-center" style="background:#eff6ff; border:1px solid #bfdbfe;">
+            <div class="fw-bold fs-4 text-primary" id="statAvgPrice">0.00 Q</div>
+            <div class="small text-muted">Precio Promedio</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="p-3 rounded-3 text-center" style="background:#fdf4ff; border:1px solid #e9d5ff;">
+            <div class="fw-bold fs-4" style="color:#9333ea;" id="statCartItems">0</div>
+            <div class="small text-muted">Items en Pedidos</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TABS DEL PANEL ADMIN -->
+      <ul class="nav nav-pills gap-2 mb-4" id="adminTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="btn btn-sm btn-dark active" id="tab-productos-btn" onclick="switchAdminTab('productos')">
+            <i class="bi bi-box-seam me-1"></i>Productos
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="btn btn-sm btn-outline-dark" id="tab-pedidos-btn" onclick="switchAdminTab('pedidos')">
+            <i class="bi bi-receipt me-1"></i>Pedidos Recibidos
+            <span class="badge bg-danger ms-1" id="badgePedidosPendientes" style="display:none;">0</span>
+          </button>
+        </li>
+      </ul>
+
+      <!-- TAB: PRODUCTOS -->
+      <div id="tab-productos" class="admin-tab-content">
+      <div class="row g-4" id="adminPanelContentRow">
+        <!-- Add Product Form Column -->
+        <div class="col-lg-4" id="addProductFormCol">
+          <div class="card border-0 bg-light p-3 rounded-3" id="addProductFormCard">
+            <h4 class="h5 mb-3 text-dark"><i class="bi bi-plus-lg me-1"></i>Añadir Nueva Joya</h4>
+            <form id="productForm">
+              <div class="mb-3">
+                <label for="pName" class="form-label small fw-semibold">Nombre del producto *</label>
+                <input type="text" class="form-control" id="pName" required placeholder="Ej. Anillo Lágrima Rubí">
+              </div>
+              <div class="mb-3">
+                <label for="pDesc" class="form-label small fw-semibold">Descripción del producto *</label>
+                <textarea class="form-control" id="pDesc" rows="2" required
+                  placeholder="Detalles de diseño, gemas, fabricación..."></textarea>
+              </div>
+
+              <div class="row">
+                <div class="col-7 mb-3">
+                  <label for="pPrice" class="form-label small fw-semibold">Precio (en céntimos) *</label>
+                  <input type="number" class="form-control" id="pPrice" min="1" required
+                    placeholder="Ej. 4500 (para 45.00 Quetzales)">
+                  <div class="form-text" style="font-size: 0.75rem;">Equivalente: <span class="fw-bold text-dark"
+                      id="pDecimalPrice">0.00 Quetzales</span></div>
+                </div>
+                <div class="col-5 mb-3">
+                  <label for="pDiscount" class="form-label small fw-semibold">% Descuento</label>
+                  <input type="number" class="form-control" id="pDiscount" min="0" max="99" value="0" placeholder="0">
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label for="pCategory" class="form-label small fw-semibold">Categoría *</label>
+                <select class="form-select" id="pCategory" required>
+                  <option value="Anillos">Anillos</option>
+                  <option value="Collares">Collares</option>
+                  <option value="Pulseras">Pulseras</option>
+                  <option value="Aretes">Aretes</option>
+                  <option value="Ofertas">Ofertas</option>
+                  <option value="Descuentos">Descuentos</option>
+                </select>
+              </div>
+
+              <div class="mb-3">
+                <label for="pImageFile" class="form-label small fw-semibold">Fotografía de la Joya *</label>
+                <input type="file" class="form-control" id="pImageFile" accept="image/*" required>
+                <div class="form-text" style="font-size: 0.75rem;">Formatos recomendados: JPG, PNG o JPEG.</div>
+              </div>
+
+              <button type="submit" class="btn btn-dark w-100 rounded-pill mt-2 py-2" id="submitProductBtn">
+                <i class="bi bi-check-circle me-1"></i>Añadir al Catálogo
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- List Products & Remove Column -->
+        <div class="col-lg-8" id="listProductsCol">
+          <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+            <h4 class="h5 mb-0 text-dark"><i class="bi bi-list-task me-1"></i>Inventario Comercial</h4>
+            <div class="d-flex gap-2 align-items-center">
+              <div class="position-relative">
+                <input type="text" class="form-control form-control-sm" id="adminSearchInput" placeholder="Buscar joya..." style="padding-right:2rem; min-width:160px;">
+                <i class="bi bi-search position-absolute" style="right:8px;top:50%;transform:translateY(-50%);color:#94a3b8;font-size:0.8rem;pointer-events:none;"></i>
+              </div>
+              <button class="btn btn-sm btn-outline-secondary rounded-pill" id="exportCsvBtn" title="Exportar inventario como CSV">
+                <i class="bi bi-download me-1"></i>CSV
+              </button>
+            </div>
+          </div>
+          <div class="table-responsive" style="max-height: 480px; overflow-y: auto;">
+            <table class="table table-hover align-middle" id="adminProductsTable">
+              <thead class="table-dark">
+                <tr>
+                  <th>Joya</th>
+                  <th>Categoría</th>
+                  <th>Precio Original</th>
+                  <th>Desc.</th>
+                  <th>Precio Final</th>
+                  <th class="text-center">Editar</th>
+                  <th class="text-center">Eliminar</th>
+                </tr>
+              </thead>
+              <tbody id="adminProductsTableBody">
+                <!-- Hydrated Dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div><!-- fin .row adminPanelContentRow -->
+      </div><!-- fin tab-productos -->
+
+      <!-- TAB: PEDIDOS RECIBIDOS -->
+      <div id="tab-pedidos" class="admin-tab-content" style="display:none;">
+        <div class="row g-4">
+          <!-- Formulario registrar pedido manual -->
+          <div class="col-lg-4">
+            <div class="card border-0 bg-light p-3 rounded-3">
+              <h4 class="h5 mb-3 text-dark"><i class="bi bi-plus-circle me-1"></i>Registrar Pedido</h4>
+              <div class="mb-2">
+                <label class="form-label small fw-semibold">Cliente *</label>
+                <input type="text" class="form-control" id="orderClient" placeholder="Nombre del cliente">
+              </div>
+              <div class="mb-2">
+                <label class="form-label small fw-semibold">Teléfono / WhatsApp</label>
+                <input type="text" class="form-control" id="orderPhone" placeholder="+502 5555 1234">
+              </div>
+              <div class="mb-2">
+                <label class="form-label small fw-semibold">Descripción del pedido *</label>
+                <textarea class="form-control" id="orderDesc" rows="3" placeholder="Ej. 2x Anillo Lágrimas de Plata, 1x Collar Solitario..."></textarea>
+              </div>
+              <div class="mb-2">
+                <label class="form-label small fw-semibold">Total (Q)</label>
+                <input type="number" class="form-control" id="orderTotal" placeholder="Ej. 150.00" min="0" step="0.01">
+              </div>
+              <div class="mb-3">
+                <label class="form-label small fw-semibold">Estado</label>
+                <select class="form-select" id="orderStatus">
+                  <option value="pendiente">⏳ Pendiente</option>
+                  <option value="confirmado">✅ Confirmado</option>
+                  <option value="enviado">🚚 Enviado</option>
+                  <option value="entregado">📦 Entregado</option>
+                  <option value="cancelado">❌ Cancelado</option>
+                </select>
+              </div>
+              <button class="btn btn-dark w-100 rounded-pill py-2" id="saveOrderBtn">
+                <i class="bi bi-check-circle me-1"></i>Guardar Pedido
+              </button>
+            </div>
+          </div>
+          <!-- Lista de pedidos -->
+          <div class="col-lg-8">
+            <div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
+              <h4 class="h5 mb-0 text-dark"><i class="bi bi-list-check me-1"></i>Historial de Pedidos</h4>
+              <div class="d-flex gap-2">
+                <select class="form-select form-select-sm" id="orderFilterStatus" style="width:auto;">
+                  <option value="todos">Todos</option>
+                  <option value="pendiente">⏳ Pendientes</option>
+                  <option value="confirmado">✅ Confirmados</option>
+                  <option value="enviado">🚚 Enviados</option>
+                  <option value="entregado">📦 Entregados</option>
+                  <option value="cancelado">❌ Cancelados</option>
+                </select>
+                <button class="btn btn-sm btn-outline-danger rounded-pill" id="clearOrdersBtn" title="Limpiar entregados y cancelados">
+                  <i class="bi bi-trash"></i>
+                </button>
+              </div>
+            </div>
+            <div id="ordersListContainer" style="max-height:420px;overflow-y:auto;">
+              <div class="text-center py-5 text-muted" id="ordersEmptyMsg">
+                <i class="bi bi-inbox display-5 d-block mb-2"></i>
+                <span class="small">No hay pedidos registrados aún.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div><!-- fin tab-pedidos -->
+
+    </div><!-- fin admin-panel-card -->
+  </section>
+
+  <!-- PRIMARY CONTENT -->
+  <main class="container my-5" id="main-content-app">
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-dark text-white py-5 border-top border-secondary mt-auto" id="appFooter">
+    <div class="container">
+      <div class="row g-4 flex-column flex-md-row justify-content-between align-items-center" id="footerContentRow">
+        <div class="col-md-5 text-center text-md-start" id="footerLogoCol">
+          <h4 class="brand-font text-white mb-2"></i>Lágrimas de Plata</h4>
+          <p class="text-white-50 small mb-0">Piezas seleccionadas con devoción y la pureza garantizada</p>
+        </div>
+        <div class="col-md-4 text-center text-md-end" id="footerSocialCol">
+          <span class="small text-white-50 d-block mb-2">Visita Nuestras Redes</span>
+          <div class="d-flex justify-content-center justify-content-md-end gap-3" id="socialLinks">
+            <a href="https://www.instagram.com/joyorialagrimas?igsh=MXJ4djYwczN5OXVoOA==" target="_blank" class="text-white h5">
+  <i class="bi bi-instagram"></i>
+</a>
+            <a href="https://www.facebook.com/joyeria.lagrimas.de.plata" target="_blank" class="text-white h5">
+  <i class="bi bi-facebook"></i>
+</a>
+            
+          </div>
+          <p class="text-white-50 small mb-0 mt-3">&copy; 2026 Joyería Lágrimas de Plata. Todos los derechos
+            reservados.
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CART OFFCANVAS DRAWER (SLIDEOVER COMPLIANT) -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
+    <div class="offcanvas-header border-bottom">
+      <h5 class="offcanvas-title" id="cartOffcanvasLabel"><i class="bi bi-cart3 me-2"></i>Mi Pedido Actual</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar"
+        id="cartCloseBtn"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column justify-content-between" id="cartOffcanvasBody">
+
+      <!-- Cart Items List Container -->
+      <div class="flex-grow-1 overflow-auto pe-1" id="cartListContainer">
+        <!-- Dinámicamente poblado con elementos de estructura estática -->
+      </div>
+
+      <!-- Checkout Bottom Container -->
+      <div class="border-top pt-3 mt-3" id="cartSummaryContainer">
+        <div class="d-flex justify-content-between align-items-center mb-2" id="cartSummaryRow1">
+          <span class="text-muted">Total Unidades:</span>
+          <span class="fw-bold" id="cartTotalItems">0</span>
+        </div>
+        <div class="d-flex justify-content-between align-items-center mb-3" id="cartSummaryRow2">
+          <span class="h6 mb-0 text-dark">Total Neto (con descuento):</span>
+          <span class="h5 fw-bold text-dark mb-0" id="cartTotalSum">0.00 GTQ</span>
+        </div>
+
+        <div class="mb-3">
+          <label for="customerPhone" class="form-label small text-muted">Tu número de contacto (opcional)</label>
+          <input type="text" class="form-control form-control-sm" id="customerPhone" placeholder="Ej. +502 5555 1234" value="">
+        </div>
+
+        <a
+          href="javascript:void(0)"
+          class="btn btn-success w-100 rounded-pill py-2 btn-lg d-flex align-items-center justify-content-center gap-2 mb-2 text-white text-decoration-none"
+          id="sendWhatsAppBtn"
+          onclick="return handleSendWhatsAppOrder(event)"
+          style="background:#25d366; border-color:#25d366;">
+          <i class="bi bi-whatsapp h5 mb-0"></i> Enviar Pedido por WhatsApp
+        </a>
+        <button class="btn btn-sm btn-outline-secondary w-100 rounded-pill" id="clearCartBtn">
+          <i class="bi bi-trash"></i> Vaciar Carrito
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- LOGIN MODAL DIALOG -->
+  <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content shadow border-0" id="loginModalContent">
+        <div class="modal-header border-bottom">
+          <h5 class="modal-title" id="loginModalLabel"><i
+              class="bi bi-shield-lock-fill me-2 text-dark"></i>Autenticación Admin</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"
+            id="loginCloseBtn"></button>
+        </div>
+        <div class="modal-body p-4" id="loginModalBody">
+          <form id="loginForm">
+            <div id="loginAlert" class="alert alert-danger d-none p-2 small" role="alert">
+              <i class="bi bi-exclamation-triangle-fill me-2"></i>Credenciales incorrectas. Pruebe <b>admin /
+                1234</b>.
+            </div>
+            <div class="mb-3">
+              <label for="loginUser" class="form-label small fw-semibold">Usuario de Acceso</label>
+              <input type="text" class="form-control" id="loginUser" value="" required>
+            </div>
+            <div class="mb-3">
+              <label for="loginPassword" class="form-label small fw-semibold">Contraseña</label>
+              <input type="password" class="form-control" id="loginPassword" value="" required>
+            </div>
+            <button type="submit" class="btn btn-dark w-100 rounded-pill py-2 mt-2" id="submitLoginBtn">
+              Iniciar Sesión
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- PRODUCT CARD TEMPLATE (100% ESTÁTICO Y SEMÁNTICO) -->
+  <template id="product-card-template">
+    <div class="col-12 col-sm-6 col-md-4 col-lg-3 mb-4 product-card-wrapper" data-id="" data-category=""
+      data-discount="">
+      <div class="card h-100 product-card shadow-sm">
+        <div class="position-relative overflow-hidden product-img-container">
+          <span class="badge discount-badge d-none">0% DESC</span>
+          <img src="" class="product-img" alt="" onerror="handleImgError(this)">
+        </div>
+        <div class="card-body d-flex flex-column p-3 justify-content-between">
+          <div class="text-start">
+            <span class="text-uppercase text-muted lh-1 small product-category"
+              style="font-size: 0.75rem; font-weight: 600; letter-spacing: 0.05em;">Categoría</span>
+            <h5 class="card-title my-1 text-dark fs-6 text-truncate product-title">Nombre</h5>
+            <p class="card-text text-muted my-1 small text-clamp-2 product-desc"
+              style="display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; height: 38px; line-height: 1.4;">
+              Detalle...</p>
+          </div>
+
+          <div class="mt-2 pt-2 border-top">
+            <div class="d-flex align-items-center mb-3">
+              <span class="h6 fw-bold text-dark mb-0 me-2 product-price-final">0.00 Q</span>
+              <span class="text-decoration-line-through text-muted small product-price-original d-none"
+                style="font-size: 0.8rem;">0.00 Q</span>
+            </div>
+            <button
+              class="btn btn-outline-dark btn-sm w-100 rounded-pill d-flex align-items-center justify-content-center gap-2 add-to-cart-btn"
+              style="font-weight: 500; font-size: 0.85rem;">
+              <i class="bi bi-plus-lg"></i> Añadir al Pedido
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </template>
+
+
+  <!-- ============================================================
+       CHATBOT FLOTANTE — HTML
+  ============================================================ -->
+
+  <!-- Ventana del chat -->
+  <div id="chatbotWindow" class="d-none">
+    <div class="chat-header">
+      <div class="chat-avatar">💍</div>
+      <div class="chat-info">
+        <div class="chat-name">Plata · Asistente</div>
+        <div class="chat-status">● En línea — Lágrimas de Plata</div>
+      </div>
+      <button class="chat-close" id="chatCloseBtn" title="Cerrar">✕</button>
+    </div>
+    <div class="chat-messages" id="chatMessages"></div>
+    <div class="chat-footer">
+      <input type="text" id="chatInput" placeholder="Escribe tu pregunta..." autocomplete="off">
+      <button id="chatSendBtn" title="Enviar"><i class="bi bi-send-fill"></i></button>
+    </div>
+  </div>
+
+  <!-- Botón flotante WhatsApp + tooltip -->
+  <div id="chatbotFab">
+    <div id="chatbotTooltip">¿Tienes dudas? ¡Pregúntame! 💬</div>
+    <button id="chatbotWaBtn" title="Abrir chat">
+      <i class="bi bi-whatsapp"></i>
+    </button>
+  </div>
+
+  <!-- TOAST NOTIFICATIONS -->
+  <div class="position-fixed bottom-0 start-50 translate-middle-x p-3" style="z-index: 11000;" id="toastContainer">
+    <div id="appToast" class="toast align-items-center text-white border-0 rounded-pill shadow" role="alert" aria-live="assertive" aria-atomic="true" style="min-width:240px;">
+      <div class="d-flex">
+        <div class="toast-body fw-semibold" id="toastMessage">Listo.</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Cerrar"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL EDITAR PRODUCTO -->
+  <div class="modal fade" id="editProductModal" tabindex="-1" aria-labelledby="editProductModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content shadow border-0">
+        <div class="modal-header border-bottom">
+          <h5 class="modal-title" id="editProductModalLabel"><i class="bi bi-pencil-square me-2 text-dark"></i>Editar Joya</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form id="editProductForm">
+            <input type="hidden" id="editPId">
+            <div class="mb-3">
+              <label for="editPName" class="form-label small fw-semibold">Nombre *</label>
+              <input type="text" class="form-control" id="editPName" required>
+            </div>
+            <div class="mb-3">
+              <label for="editPDesc" class="form-label small fw-semibold">Descripción *</label>
+              <textarea class="form-control" id="editPDesc" rows="2" required></textarea>
+            </div>
+            <div class="row">
+              <div class="col-7 mb-3">
+                <label for="editPPrice" class="form-label small fw-semibold">Precio (céntimos) *</label>
+                <input type="number" class="form-control" id="editPPrice" min="1" required>
+                <div class="form-text" style="font-size:0.75rem;">= <span class="fw-bold text-dark" id="editPDecimalPrice">0.00 Q</span></div>
+              </div>
+              <div class="col-5 mb-3">
+                <label for="editPDiscount" class="form-label small fw-semibold">% Descuento</label>
+                <input type="number" class="form-control" id="editPDiscount" min="0" max="99" value="0">
+              </div>
+            </div>
+            <div class="mb-3">
+              <label for="editPCategory" class="form-label small fw-semibold">Categoría *</label>
+              <select class="form-select" id="editPCategory" required>
+                <option value="Anillos">Anillos</option>
+                <option value="Collares">Collares</option>
+                <option value="Pulseras">Pulseras</option>
+                <option value="Aretes">Aretes</option>
+                <option value="Ofertas">Ofertas</option>
+                <option value="Descuentos">Descuentos</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-dark w-100 rounded-pill py-2 mt-1">
+              <i class="bi bi-check-circle me-1"></i>Guardar Cambios
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script src="/src/main.js"></script>
+</body>
+
+</html>
